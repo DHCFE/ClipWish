@@ -45,7 +45,7 @@ function movie(id){
   const index=clips.findIndex(x=>x.id===id);
   const demo=id==='demo';
   $('#movieTitle').textContent=demo?'怎么用 ClipWish':clips[index].title;
-  $('#explain').textContent=demo?'把提示词粘贴给 Codex，它会帮你配置。':cards[index].querySelector('small').textContent;
+  $('#explain').textContent=demo?'把提示词发给 Codex，没带视频也能试拍《五音》。':cards[index].querySelector('small').textContent;
   player.poster='media/'+id+'.jpg';player.src='media/'+id+'.mp4';
   viewer.showModal();bg.pause();
   if(!demo&&index!==active)select(index);
