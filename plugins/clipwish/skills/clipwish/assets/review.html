@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>看片台 · ClipWish</title>
+<style>
+:root{color-scheme:dark;--paper:#f3f1e8;--dim:#a5a7aa;--edge:#343539;--accent:#ffb45c;background:#121314;color:var(--paper);font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 3.65vw 32px;max-width:1800px}
+button,input,textarea{font:inherit;color:inherit}button{padding:6px 10px;border:0;background:none;cursor:pointer;transition:color .13s,background .13s}
+button:hover{color:white;background:#ffffff0d}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header,.brand,nav,.tools,.controls,.group,.label{display:flex;align-items:center}
+header{min-height:82px;border-bottom:1px solid var(--edge);justify-content:space-between;gap:12px}
+.brand{font-size:19px;font-weight:700;letter-spacing:.04em;gap:12px;white-space:nowrap}
+.brand svg,.on,.tag{color:var(--accent)}.brand span{color:#969696;font-size:14px;font-weight:450;letter-spacing:.09em;border-left:1px solid #494a4c;padding-left:14px}
+nav{align-self:stretch;overflow:auto;gap:22px}nav button{height:100%;white-space:nowrap;color:var(--dim);padding:12px 2px;border-bottom:2px solid transparent;font-size:15px}
+nav button.on{color:var(--paper);border-color:var(--accent)}
+.mono,.tag,time,small{font:12px/1.4 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+nav small{margin-right:8px;color:#848588}nav .on small{color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(265px,23vw,370px);gap:3.25vw;padding-top:32px}
+.tools,.controls,.label{justify-content:space-between;gap:6px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,2vw,34px);letter-spacing:.025em;line-height:1.3}
+.tools{margin-bottom:18px;min-height:40px}.group{gap:3px;color:var(--dim);font-size:13px}
+.group button{padding:6px 11px;border-radius:5px}.group button.on{background:#303031;color:var(--paper)}
+.stage{background:#090a0b;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center}
+canvas{display:block;width:100%;height:auto}
+#monitor{max-width:100%;position:relative;margin:auto}
+video{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#divide{position:absolute;width:2px;background:#fff9;top:0;bottom:0;pointer-events:none;box-shadow:0 0 6px #0005}
+#divide b{position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);color:#151615;background:var(--paper);width:36px;height:36px;text-align:center;font:20px/36px system-ui;border-radius:50%;box-shadow:0 2px 9px #0006}
+#wipe{appearance:none;-webkit-appearance:none;position:absolute;inset:0;margin:0;height:100%;width:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#wipe:focus-visible~#divide{background:var(--accent)}.badge{position:absolute;top:15px;background:#121314c4;border-radius:4px;color:#fff;padding:3px 10px;font-size:12px;letter-spacing:.06em;pointer-events:none}
+#left{left:15px}#right{right:15px}#error{position:absolute;padding:12px;background:#333}
+.timeline{position:relative;height:40px;display:flex;align-items:center;margin-top:12px}
+#seek{accent-color:var(--accent);margin:0;width:100%;height:22px;cursor:pointer;appearance:none;background:none;z-index:1}
+#seek::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--accent) var(--p),#48494b var(--p));height:4px}
+#seek::-webkit-slider-thumb{appearance:none;background:var(--accent);height:16px;width:7px;margin-top:-6px;border-radius:1px}
+#seek::-moz-range-track{background:#48494b;height:4px}#seek::-moz-range-progress{background:var(--accent);height:4px}
+#pins{position:absolute;inset:0 4px;pointer-events:none}#pins i{top:4px;position:absolute;background:#b9b8b4;transform:rotate(45deg);height:5px;width:5px}
+.controls{flex-wrap:wrap;min-height:40px;font-size:14px}.controls button{display:grid;place-items:center;min-height:36px}
+.controls svg{height:17px;width:17px;fill:currentColor}.controls #play{background:var(--paper);color:#151516;width:38px;border-radius:50%;height:38px}
+#clock{font-size:15px;margin-left:7px;white-space:nowrap;color:var(--paper)}#counter{color:var(--dim);font-size:13px;margin-left:8px}
+.hints{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--edge);padding-top:15px;margin-top:20px;color:var(--dim);font-size:12px}
+aside{padding-top:6px}h2{font-size:17px;font-weight:600}.tag{font-size:12px;letter-spacing:.08em}
+#cues{border-top:1px solid var(--edge);margin:17px 0 16px}
+#cues button{display:grid;width:100%;text-align:left;align-items:center;border-bottom:1px solid var(--edge);padding:12px 0;grid-template-columns:76px 1fr 16px;gap:6px}
+#cues time{color:var(--dim)}#cues button.on time{color:inherit}#cues button.on::after{content:"●";font-size:10px;text-align:center}
+#note{font-size:14px;line-height:1.8;min-height:4em;color:#c9c9c7}
+.editor{border-top:1px solid var(--edge);margin-top:20px;padding-top:18px}
+label{display:block;font-size:13px;color:var(--dim);margin-top:13px}
+textarea{display:block;resize:vertical;font-size:14px;color:var(--paper);line-height:1.6;background:#1e1f21;border:1px solid #37383b;outline:none;border-radius:5px;width:100%;margin:5px 0 0;padding:8px 11px;min-height:61px}
+#copy{margin-top:16px;background:var(--accent);color:#1c1d1e;font-weight:650;width:100%;padding:11px;letter-spacing:.02em;border-radius:5px}#copy:hover{background:#ffc379}
+#stamp{padding:2px 4px;font-size:12px}#status{font-size:12px;color:var(--dim);margin-top:7px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:980px){body{padding:0 4vw 30px}main{grid-template-columns:1fr;gap:24px;padding-top:23px}aside{display:grid;grid-template-columns:1fr 1fr;gap:26px}.editor{margin-top:0;padding-top:0;border:0}header{flex-wrap:wrap;gap:0;padding-top:15px;min-height:64px}nav{gap:16px}nav button{font-size:14px}.hints{margin-top:15px}.tools{margin-bottom:12px}}
+@media(max-width:660px){.brand{font-size:17px}header{display:block}nav{margin-top:5px;gap:18px}nav small{display:none}aside{display:block}.editor{margin-top:18px}main{padding-top:15px;gap:14px}.tools{flex-wrap:wrap}.tools .group button{padding:5px 8px}#counter{font-size:11px}#clock{font-size:13px}.controls .group button{padding:5px 8px}.hints{display:none}.badge{top:8px}#left{left:8px}#right{right:8px}.controls{gap:8px}#note{min-height:0}#cues button{padding:9px 0}.timeline{margin-top:6px}}
+</style>
+<header><div class="brand"><svg width="32" height="28" viewBox="0 0 32 28" fill="currentColor" aria-hidden="true"><path d="M1 2h7l7 12-7 12H1l7-12zM13 2h7l7 12-7 12h-7l7-12zM29 2h3v24h-3z"/></svg>ClipWish <span>看片台</span></div><nav aria-label="作品"></nav></header>
+<main>
+<section>
+<div class="tools"><h1></h1><div class="group" id="modes"><button>参考</button><button class="on">划像</button><button>成片</button></div></div>
+<div class="stage"><div id="monitor">
+<video playsinline preload="auto"></video><canvas></canvas>
+<span class="badge" id="left"></span><span class="badge" id="right"></span>
+<input id="wipe" type="range" aria-label="拖动分界线" min="0" max="100" value="50" step=".1"><div id="divide"><b>↔</b></div>
+</div><div id="error" hidden>无法播放。请用浏览器打开，并将 MP4 和网页放在同一目录。</div></div>
+<div class="timeline"><div id="pins"></div><input type="range" min="0" step="1" value="0" id="seek" aria-label="逐帧定位"></div>
+<div class="controls">
+<div class="group"><button id="play" aria-label="播放"><svg viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z"/></svg></button>
+<button id="prev" aria-label="上一帧"><svg viewBox="0 0 20 20"><path d="M3 3h2v14H3zM17 3L6 10l11 7Z"/></svg></button>
+<button id="next" aria-label="下一帧"><svg viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM3 3l11 7-11 7Z"/></svg></button>
+<span class="mono" id="clock"></span><span class="mono" id="counter"></span></div>
+<div class="group" id="rates"><button>0.25×</button><button>0.5×</button><button class="on">1×</button><button id="loop">循环</button><button id="sound">开声音</button></div></div>
+<div class="hints"><span>空格 播放或暂停　 ← → 逐帧　 拖动分界线对照</span><span id="spec"></span></div>
+</section>
+<aside><div><div class="label"><h2>关键时刻</h2><span class="tag" id="length"></span></div>
+<div id="cues"></div><p id="note"></p></div>
+<div class="editor"><div class="label"><h2>给下一版的意见</h2><button id="stamp" class="tag" title="将修改意见定位到当前预览帧"></button></div>
+<label>保留<textarea id="keep" rows="2"></textarea></label>
+<label>只改<textarea id="idea" rows="2"></textarea></label>
+<button id="copy">复制修改意见</button><div id="status" role="status">复制后粘贴给 Codex。刷新页面会清空修改。</div>
+<textarea hidden id="fallback" readonly aria-label="手动复制修改意见"></textarea></div></aside>
+</main>
+<script>
+const shots=/*SHOTS*/null
+const $=s=>document.querySelector(s), v=$('video'), cv=$('canvas'), ctx=cv.getContext('2d',{alpha:false}), seek=$('#seek'), wipe=$('#wipe')
+let s, cue, frame=0, mode=1, speed=1, loop=false
+const pad=n=>String(n).padStart(2,'0')
+function fmt(t){const m=Math.round(t*1000);return pad(Math.floor(m/60000))+':'+pad(Math.floor(m/1000)%60)+'.'+String(m%1000).padStart(3,'0')}
+function buttons(parent,arr,fn,make){
+ const box=$(parent);box.replaceChildren()
+ arr.forEach((a,i)=>{const b=document.createElement('button');make(b,a,i);b.onclick=()=>fn(i);box.append(b)})
+}
+function active(parent,i){[...$(parent).children].forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)})}
+function draw(){
+ const f=mode===1?+wipe.value/100:(mode===0?1:0), w=cv.width,h=cv.height,cut=Math.round(w*f)
+ $('#divide').style.left=(f*100)+'%';$('#divide').hidden=wipe.hidden=mode!==1
+ $('#left').hidden=f<.16;$('#right').hidden=f>.84
+ if(v.readyState<2||!v.videoWidth)return
+ if(cut>0)ctx.drawImage(v,0,0,cut,h,0,0,cut,h)
+ if(cut<w)ctx.drawImage(v,w+cut,0,w-cut,h,cut,0,w-cut,h)
+}
+function showStamp(){
+ const anchor=cue.pin??cue.mark
+ $('#stamp').textContent='F'+String(anchor).padStart(4,'0')+(frame===anchor?' · 已定位':' · 用当前帧')
+}
+$('#stamp').onclick=()=>{v.pause();cue.pin=frame;showStamp();$('#fallback').hidden=true}
+function info(n){
+ frame=Math.max(0,Math.min(s.frames-1,n));seek.value=frame
+ seek.style.setProperty('--p',100*frame/Math.max(1,s.frames-1)+'%')
+ $('#clock').textContent=fmt(frame/s.fps);$('#counter').textContent='F'+String(frame).padStart(4,'0')
+ showStamp()
+}
+function go(n,pause=true){
+ if(pause)v.pause()
+ info(n)
+ v.currentTime=(frame+.12)/s.fps
+}
+function mark(i){
+ cue=s.cues[i];active('#cues',i)
+ $('#note').textContent=cue.note||'';$('#keep').value=cue.keep||'';$('#idea').value=cue.idea||''
+ $('#fallback').hidden=true;$('#status').textContent='复制后粘贴给 Codex。刷新页面会清空修改。'
+ go(cue.mark)
+}
+function select(i){
+ v.pause();state();s=shots[i];active('nav',i);$('#error').hidden=true
+ $('h1').textContent=s.title;document.title=s.title+' · 看片台'
+ cv.width=s.width;cv.height=s.height
+ $('#monitor').style.width='min(100%, '+(s.width/s.height*63)+'vh)'
+ $('#left').textContent=s.left;$('#right').textContent=s.right
+ $('#length').textContent=fmt(s.frames/s.fps)
+ $('#spec').textContent='预览 '+Number(s.fps.toFixed(3))+' fps  /  '+s.frames+' 帧'
+ $('#sound').disabled=!s.audio;updateSound()
+ seek.max=s.frames-1;$('#pins').replaceChildren()
+ buttons('#cues',s.cues,mark,(b,c)=>{
+   c.mark=Math.min(s.frames-1,Math.round(c.at*s.fps))
+   const t=document.createElement('time');t.textContent=fmt(c.mark/s.fps);b.append(t,document.createTextNode(c.label))
+   const p=document.createElement('i');p.style.left=100*c.mark/Math.max(1,s.frames-1)+'%';$('#pins').append(p)
+ })
+ v.src=s.file;v.playbackRate=speed;mark(s.initial||0)
+}
+function updateSound(){$('#sound').textContent=!s.audio?'无音轨':v.muted?'开声音':'静音'}
+function changeRate(i){
+ speed=[.25,.5,1][i];v.playbackRate=speed
+ document.querySelectorAll('#rates button').forEach((b,j)=>{if(j<3)b.classList.toggle('on',j===i)})
+}
+function toggle(){if(v.paused){if(frame>=s.frames-1)go(0);if(loop&&Math.abs(frame-cue.mark)>s.fps*1.2)go(cue.mark-Math.round(s.fps*1.2));v.play().catch(()=>{})}else v.pause()}
+function state(){
+ const b=$('#play');b.setAttribute('aria-label',v.paused?'播放':'暂停')
+ b.querySelector('path').setAttribute('d',v.paused?'M5 2L18 10 5 18Z':'M4 3h4v14H4zM12 3h4v14h-4z')
+}
+function tick(){
+ if(!v.paused&&!v.seeking){
+  info(Math.floor(v.currentTime*s.fps+0.00001))
+  if(loop&&frame>=Math.min(s.frames-1,cue.mark+Math.round(1.2*s.fps)))go(cue.mark-Math.round(1.2*s.fps),false)
+  draw()
+ }
+ requestAnimationFrame(tick)
+}
+v.muted=true
+v.onloadedmetadata=()=>{v.playbackRate=speed;go(frame)}
+v.onseeked=v.onloadeddata=draw
+v.onerror=()=>$('#error').hidden=false
+v.onpause=v.onplay=state
+v.onended=()=>{if(loop){go(cue.mark-Math.round(s.fps*1.2));v.play()}else info(s.frames-1)}
+$('#play').onclick=toggle;$('#prev').onclick=()=>go(frame-1);$('#next').onclick=()=>go(frame+1)
+wipe.oninput=draw;seek.oninput=()=>go(+seek.value)
+$('#sound').onclick=()=>{v.muted=!v.muted;updateSound()}
+$('#loop').onclick=()=>{loop=!loop;$('#loop').classList.toggle('on',loop);if(loop){go(cue.mark-Math.round(s.fps*1.2));v.play().catch(()=>{})}}
+$('#loop').title='从标记前 1.2 秒循环到标记后 1.2 秒'
+;[...$('#rates').children].slice(0,3).forEach((b,i)=>b.onclick=()=>changeRate(i))
+;[...$('#modes').children].forEach((b,i)=>b.onclick=()=>{mode=i;active('#modes',i);draw()})
+for(const k of ['idea','keep'])$('#'+k).oninput=e=>{cue[k]=e.target.value;$('#fallback').hidden=true}
+$('#copy').onclick=async()=>{
+ const pin=cue.pin??cue.mark
+ const memo='《'+s.title+'》'+cue.label+'（'+fmt(pin/s.fps)+'，预览 F'+pin+'，'+Number(s.fps.toFixed(3))+' fps）。'+
+ (cue.keep?'请保留'+cue.keep+'。':'')+(cue.idea?'这次只改这一点。'+cue.idea:'')+' 请先给我看修改前后的同一段。'
+ try{await navigator.clipboard.writeText(memo);$('#status').textContent='已复制。粘贴到原对话即可。';$('#fallback').hidden=true}
+ catch{const f=$('#fallback');f.hidden=false;f.value=memo;f.select();$('#status').textContent='请复制下方文字，粘贴到原对话。'}
+}
+document.onkeydown=e=>{
+ if(e.target.tagName==='TEXTAREA'||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key===' '&&!(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))){e.preventDefault();toggle()}
+ if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(frame+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?5:1))}
+}
+buttons('nav',shots,select,(b,a,i)=>{const n=document.createElement('small');n.textContent=pad(i+1);b.append(n,document.createTextNode(a.title))})
+$('nav').hidden=shots.length===1
+select(0);tick()
+</script>
+</html>

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "clipwish",
+  "version": "0.4.0",
+  "description": "给一段视频，挑出最想重现的几秒。一起看小样、调镜头和节拍，再完成自己的特效短片。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ClipWish",
+        "shortDescription": "从参考视频到可修改的特效短片",
+        "longDescription": "在 Persistent 模式下使用。上传一段参考，说一句想换什么。Codex 会按镜头生成或搜集素材，下载到当前工作目录的「素材」文件夹，并在 Mac 上自动复制文件供你粘贴。先试拍关键镜头，生成可慢放的本地对照页，再根据你的意见精修。随时可以说“这一版的镜头别动，只改颜色”。",
+        "category": "Productivity",
+        "capabilities": ["Read","Write"],
+        "defaultPrompt": [
+          "用 ClipWish 做我上传视频的效果。挑最关键的几秒先试拍，再继续出完整成片。",
+          "保留参考里的运镜和节拍，把内容换成我的素材，给我看转角那几秒的对照。",
+          "为这个镜头找可用的素材，下载到本机，把这一批文件一起复制好。"
+        ],
+        "brandColor": "#D6FF52"
+      }
+    }
+  }
+}

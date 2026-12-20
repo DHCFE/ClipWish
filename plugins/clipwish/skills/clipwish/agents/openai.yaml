@@ -1,0 +1,4 @@
+interface:
+  display_name: "ClipWish"
+  short_description: "用一段参考视频试拍关键镜头，逐帧对照，做出自己的特效短片"
+  default_prompt: "用 $clipwish 按这段参考做我的版本，先给我看最关键的几秒，继续完成成片和可修改工程。"
