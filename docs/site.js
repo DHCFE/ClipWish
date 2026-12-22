@@ -3,7 +3,6 @@ const clips = [
   {id:'light',title:'白昼断层',start:6.02,end:11.22,speed:.6},
   {id:'window',title:'一拍一扇窗',start:4,end:11.8,speed:1},
   {id:'ink',title:'漫画片头',start:1.7,end:11.9,speed:1},
-  {id:'bells',title:'五音',start:0,end:2.97,speed:.65}
 ];
 const bg=$('#bg'), still=$('#still'), viewer=$('#viewer'), player=$('#player'), freeze=$('#freeze');
 const cards=[...document.querySelectorAll('.film')];
@@ -45,8 +44,9 @@ function movie(id){
   const index=clips.findIndex(x=>x.id===id);
   const demo=id==='demo';
   $('#movieTitle').textContent=demo?'怎么用 ClipWish':clips[index].title;
-  $('#explain').textContent=demo?'把提示词发给 Codex，没带视频也能试拍《五音》。':cards[index].querySelector('small').textContent;
-  player.poster='media/'+id+'.jpg';player.src='media/'+id+'.mp4';
+  $('#explain').textContent=demo?'把提示词和参考视频一起发给 Codex。':cards[index].querySelector('small').textContent;
+  const file = demo ? 'walkthrough' : id;
+  player.poster='media/'+file+'.jpg';player.src='media/'+file+'.mp4';
   viewer.showModal();bg.pause();
   if(!demo&&index!==active)select(index);
   player.play().catch(()=>{});

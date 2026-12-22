@@ -65,7 +65,7 @@ def fetch(a):
     out.mkdir(parents=True,exist_ok=True)
     target=out/filename
     info=out/(filename+'.json')
-    req=Request(url,headers={'User-Agent':'ClipWish/0.4 (local asset handoff)'})
+    req=Request(url,headers={'User-Agent':'ClipWish/0.6 (local asset handoff)'})
     limit=a.max_mib*1024*1024
     size=0
     digest=hashlib.sha256()

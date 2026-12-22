@@ -11,43 +11,74 @@ import venv
 
 SOURCE = Path(__file__).resolve().parent / 'plugins/clipwish/skills/clipwish'
 
-# Only migrate the two stock 0.4.0 documents affected by the Blender default.
-# Never replace a customized document or a user-supplied Blender guide.
-V040 = {
-    'SKILL.md': 'b9bf9034792d7a33f77f59cc639825ef99607581464e1c6e49f1e8506b8c445f',
-    'references/shots.md': '837ec56acdb58cf382b5f1bb2cb67d5d4bff120e8faf4eb6e71220b97a0e5002',
+# Only replace known stock files. Leave all other project data alone.
+PREVIOUS = {
+    'SKILL.md': {
+        'b9bf9034792d7a33f77f59cc639825ef99607581464e1c6e49f1e8506b8c445f',
+        '5b8dae557a16e835c6cd68b3da89d0bf6b0636c145dbb09fd75c41d21fb2aee8',
+    },
+    'references/shots.md': {
+        '837ec56acdb58cf382b5f1bb2cb67d5d4bff120e8faf4eb6e71220b97a0e5002',
+        '6d4b65a26b0a8f412b8d61a52833228a85c72284c59e8488f27eadb4501a7022',
+    },
+    'references/blender.md': {'52232770260115a73247b27999cf062bf9083eabfe32ca1376dbf9ed407b81e4'},
+    'references/materials.md': {'8207856aa95eae2b4a22b998152cee34dd844e805dc4fce59e3515e8fb5dd0f5'},
+    'scripts/materials.py': {'c65f9ee52a95462fdd66c6185ee6614925e059f5fc1826d34c56c727b50ab1ae'},
+}
+RETIRED = {
+    '95636064d6301a5e8d526b8d171c1e7818a82da1b95e2f48a531a62793c31300',
+    '0ffada9d11c2e916bf7cdc4a6ac4e38b9afec5127bb2ebf515ab63807b3c16a1',
 }
 
 def run(*args, **kwargs):
     return subprocess.run([str(arg) for arg in args], check=True, **kwargs)
 
-def update_guides(path):
-    refs = path / 'references'
-    if path.is_symlink() or refs.is_symlink() or not refs.is_dir():
-        return False
-    changes = []
-    # Install the new guide before any links to it. Interrupted updates can resume.
-    for name in ('references/blender.md', 'references/shots.md', 'SKILL.md'):
-        dest = path / name
-        if dest.is_symlink():
-            return False
+def content(path):
+    data = path.read_bytes()
+    if path.suffix in ('.md', '.py', '.yaml', '.js', '.html'):
+        return data.replace(b'\r\n', b'\n')
+    return data
+
+def update_skill(path):
+    if path.is_symlink():
+        return ['linked skill']
+    keep, changes = [], []
+    for src in SOURCE.rglob('*'):
+        rel = src.relative_to(SOURCE)
+        if not src.is_file() or src.is_symlink() or '__pycache__' in rel.parts or src.name == '.DS_Store' or src.suffix == '.pyc':
+            continue
+        dest = path / rel
+        if any((path / p).is_symlink() for p in [rel, *rel.parents]):
+            keep.append(str(rel))
+            continue
         if dest.is_file():
-            data = dest.read_bytes().replace(b'\r\n', b'\n')
-            if data == (SOURCE / name).read_bytes().replace(b'\r\n', b'\n'):
+            data = content(dest)
+            if data == content(src):
                 continue
-            if hashlib.sha256(data).hexdigest() != V040.get(name):
-                return False
-        elif dest.exists() or name in V040:
-            return False
-        changes.append(name)
-    if changes:
-        with tempfile.TemporaryDirectory(dir=path) as tmp:
-            for name in changes:
-                staged = Path(tmp) / Path(name).name
-                shutil.copyfile(SOURCE / name, staged)
-                staged.replace(path / name)
-        print('Updated ClipWish guides', path)
-    return True
+            if hashlib.sha256(data).hexdigest() not in PREVIOUS.get(rel.as_posix(), ()):
+                keep.append(str(rel))
+                continue
+        elif dest.exists():
+            keep.append(str(rel))
+            continue
+        changes.append((src,dest))
+    # Put referenced files in place first. Interrupted updates can resume.
+    for src,dest in sorted(changes, key=lambda pair: pair[0].name == 'SKILL.md'):
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+            staged = Path(tmp) / 'new'
+            shutil.copyfile(src, staged)
+            staged.replace(dest)
+    old = path / 'assets' / 'demo'
+    if not old.parent.is_symlink() and not old.is_symlink() and old.is_dir():
+        for file in old.iterdir():
+            if file.is_symlink() or not file.is_file() or file.suffix not in ('.py','.mp4'):
+                continue
+            if file.stat().st_size < 1024**2 and hashlib.sha256(content(file)).hexdigest() in RETIRED:
+                file.unlink()
+        if not any(old.iterdir()):
+            old.rmdir()
+    return keep
 
 def install(project):
     path = project / '.agents/skills/clipwish'
@@ -56,10 +87,11 @@ def install(project):
     if path.exists():
         if not (path / 'SKILL.md').is_file() or 'name: clipwish' not in (path/'SKILL.md').read_text(encoding='utf-8'):
             raise SystemExit('Existing folder belongs to another project. Leave it intact.')
-        if update_guides(path):
-            print('Reusing',path)
-        else:
-            print('Kept local guides unchanged. Read Blender defaults from', SOURCE / 'references/blender.md')
+        kept = update_skill(path)
+        if kept:
+            print('Preserved custom files:', ', '.join(kept))
+            print('Use bundled guidance for missing features:', SOURCE)
+        print('Reusing',path)
     else:
         path.parent.mkdir(parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
@@ -70,7 +102,7 @@ def install(project):
 
 def runtime(project):
     work = project / '.clipwish'
-    if work.is_symlink():
+    if work.is_symlink() or (work / 'venv').is_symlink():
         raise SystemExit('Use a regular local .clipwish folder')
     env = work / 'venv'
     local = env / ('Scripts/python.exe' if os.name=='nt' else 'bin/python')
@@ -98,31 +130,15 @@ def runtime(project):
     print('Python',py)
     return py
 
-def demo(path,py,project):
-    dst=project/'五音试拍'
-    n=1
-    while dst.exists():
-        n+=1
-        dst=project/f'五音试拍-{n}'
-    shutil.copytree(path/'assets/demo',dst)
-    mp4=dst/'暖金色.mp4'
-    run(py,dst/'gold.py','--out',mp4,cwd=dst)
-    run('ffmpeg','-nostdin','-v','error','-xerror','-i',mp4,'-f','null','-')
-    print('参考',dst/'五音.mp4')
-    print('成片',mp4)
-
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project',type=Path,required=True)
-    parser.add_argument('--demo',action='store_true')
     args=parser.parse_args()
     project=args.project.expanduser().resolve(strict=True)
     if not project.is_dir() or project in (Path.home().resolve(),Path(project.anchor)):
         parser.error('Choose a project directory')
     path=install(project)
-    py=runtime(project)
+    runtime(project)
     print('Skill',path/'SKILL.md')
-    if args.demo:
-        demo(path,py,project)
 if __name__=='__main__':
     main()

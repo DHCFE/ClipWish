@@ -2,6 +2,8 @@
 
 对需要新建或重建的写实空间，先解决镜头中真实存在的距离、遮挡和光线，再做后期。即使只有一个固定机位，也按画面里能看见的结构建模。
 
+先确定渲染位置。限制为 Colab 时遵守[云端执行规则](cloud.md)，下方所有出图命令仅在云端执行。
+
 ## 开工
 
 1. 找到可用的 Blender。先检查当前可用的 Blender 工具、项目已有环境和系统命令。命令不在 PATH 时检查常见位置，如 macOS 的 `/Applications/Blender.app/Contents/MacOS/Blender`、Windows 的 `Program Files/Blender Foundation/Blender */blender.exe`、Linux 的 `/opt/blender*/blender`。记录实际版本。如果需要安装，在现有授权内优先用官方来源和项目内独立环境。不要改用户全局偏好。
