@@ -1,5 +1,6 @@
 """Local, project-scoped ClipWish setup. Run only for an explicit install request."""
 import argparse
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -10,8 +11,43 @@ import venv
 
 SOURCE = Path(__file__).resolve().parent / 'plugins/clipwish/skills/clipwish'
 
+# Only migrate the two stock 0.4.0 documents affected by the Blender default.
+# Never replace a customized document or a user-supplied Blender guide.
+V040 = {
+    'SKILL.md': 'b9bf9034792d7a33f77f59cc639825ef99607581464e1c6e49f1e8506b8c445f',
+    'references/shots.md': '837ec56acdb58cf382b5f1bb2cb67d5d4bff120e8faf4eb6e71220b97a0e5002',
+}
+
 def run(*args, **kwargs):
     return subprocess.run([str(arg) for arg in args], check=True, **kwargs)
+
+def update_guides(path):
+    refs = path / 'references'
+    if path.is_symlink() or refs.is_symlink() or not refs.is_dir():
+        return False
+    changes = []
+    # Install the new guide before any links to it. Interrupted updates can resume.
+    for name in ('references/blender.md', 'references/shots.md', 'SKILL.md'):
+        dest = path / name
+        if dest.is_symlink():
+            return False
+        if dest.is_file():
+            data = dest.read_bytes().replace(b'\r\n', b'\n')
+            if data == (SOURCE / name).read_bytes().replace(b'\r\n', b'\n'):
+                continue
+            if hashlib.sha256(data).hexdigest() != V040.get(name):
+                return False
+        elif dest.exists() or name in V040:
+            return False
+        changes.append(name)
+    if changes:
+        with tempfile.TemporaryDirectory(dir=path) as tmp:
+            for name in changes:
+                staged = Path(tmp) / Path(name).name
+                shutil.copyfile(SOURCE / name, staged)
+                staged.replace(path / name)
+        print('Updated ClipWish guides', path)
+    return True
 
 def install(project):
     path = project / '.agents/skills/clipwish'
@@ -20,7 +56,10 @@ def install(project):
     if path.exists():
         if not (path / 'SKILL.md').is_file() or 'name: clipwish' not in (path/'SKILL.md').read_text(encoding='utf-8'):
             raise SystemExit('Existing folder belongs to another project. Leave it intact.')
-        print('Reusing',path)
+        if update_guides(path):
+            print('Reusing',path)
+        else:
+            print('Kept local guides unchanged. Read Blender defaults from', SOURCE / 'references/blender.md')
     else:
         path.parent.mkdir(parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
