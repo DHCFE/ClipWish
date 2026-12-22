@@ -44,7 +44,7 @@ function movie(id){
   const index=clips.findIndex(x=>x.id===id);
   const demo=id==='demo';
   $('#movieTitle').textContent=demo?'怎么用 ClipWish':clips[index].title;
-  $('#explain').textContent=demo?'把提示词和参考视频一起发给 Codex。':cards[index].querySelector('small').textContent;
+  $('#explain').textContent=demo?'可附视频、图片或文字。只发提示词就是 Hit Me。':cards[index].querySelector('small').textContent;
   const file = demo ? 'walkthrough' : id;
   player.poster='media/'+file+'.jpg';player.src='media/'+file+'.mp4';
   viewer.showModal();bg.pause();
@@ -67,7 +67,8 @@ function feedback(message){
   toast.textContent=message;toast.classList.add('seen');
   dismiss=setTimeout(()=>toast.classList.remove('seen'),3700);
 }
-async function copy(){
+async function copy(event){
+  const surprise = event.currentTarget.id === 'hitMe';
   let ok=false;
   try{await navigator.clipboard.writeText(promptText);ok=true}
   catch{
@@ -86,9 +87,9 @@ async function copy(){
     b.querySelector('use').setAttribute('href',copied?'#check':'#copy');
   });
   clearTimeout(reset);label(true);reset=setTimeout(()=>label(false),3600);
-  feedback('已复制。打开 Codex，粘贴后发送即可。');
+  feedback(surprise?'Hit Me 已复制。粘贴到 Codex 直接发送，不用加素材。':'已复制。到 Codex 粘贴，可附视频、图片或一句话。');
 }
-document.querySelectorAll('.duplicate').forEach(b=>b.onclick=copy);
+document.querySelectorAll('.duplicate, #hitMe').forEach(b=>b.onclick=copy);
 select(0);
 const watchId=new URLSearchParams(location.search).get('watch');
 if(watchId==='demo'||clips.some(item=>item.id===watchId))movie(watchId);

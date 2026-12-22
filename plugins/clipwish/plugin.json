@@ -1,20 +1,23 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "clipwish",
-  "version": "0.6.0",
-  "description": "给一段视频，挑出最想重现的几秒。一起看小样、调镜头和节拍，再完成自己的特效短片。",
+  "version": "0.7.0",
+  "description": "把视频、图片或一句话拍成短片。没想法就用 Hit Me，交给 AI 自己构思、试拍和精修。",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "ClipWish",
-        "shortDescription": "从参考视频到可修改的特效短片",
-        "longDescription": "在 Persistent 模式下使用。上传一段参考，说一句想换什么。写实镜头先研究真实场景，再用 Blender 建模、布光和渲染。对照参考和前一版找出穿帮之处，改完复查。Codex 会按镜头生成或搜集素材，下载到当前工作目录的「素材」文件夹，并在 Mac 上自动复制文件供你粘贴。先试拍关键镜头，生成可慢放的本地对照页，再根据你的意见精修。随时可以说“这一版的镜头别动，只改颜色”。",
+        "shortDescription": "视频、图片、文字，或者 Hit Me",
+        "longDescription": "一段视频可以借鉴运镜，一张图可以搭成场景，一句话也可以直接开拍。选择 Hit Me，AI 会自己选一个原创点子，做成可播放、可修改的短片。写实镜头默认用 Blender 建模和渲染。素材保存在当前项目的「素材」文件夹，Mac 上可直接粘贴。支持试拍对照和局部精修。",
         "category": "Productivity",
-        "capabilities": ["Read","Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "defaultPrompt": [
-          "用 ClipWish 做我上传视频的效果。挑最关键的几秒先试拍，再继续出完整成片。",
-          "保留参考里的运镜和节拍，把内容换成我的素材，给我看转角那几秒的对照。",
-          "为这个镜头找可用的素材，下载到本机，把这一批文件一起复制好。"
+          "Hit Me！用 ClipWish 自己选一个原创点子，直接拍成短片。",
+          "用 ClipWish 按我给的视频、图片或想法创作短片，试拍后继续完成成片和工程。",
+          "用 ClipWish 修改现在这版，保留我已确认的部分。"
         ],
         "brandColor": "#D6FF52"
       }

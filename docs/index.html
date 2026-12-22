@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0b0d">
-<title>ClipWish · 喜欢的镜头，换你来拍。</title>
-<meta name="description" content="复制一句话，带上参考视频发给 Codex。ClipWish 会帮你配置工具、试拍和制作自己的特效短片。">
-<meta property="og:title" content="ClipWish · 喜欢的镜头，换你来拍。">
-<meta property="og:description" content="看看三部特效短片，复制一句话，试拍你的第一条。">
-<meta property="og:image" content="https://dhcfe.github.io/ClipWish/media/cover.jpg">
+<title>ClipWish · 把想象中的世界拍出来。</title>
+<meta name="description" content="给一段视频、一张图或一句话，让 Codex 做成短片。没想法就用 Hit Me，交给 AI 自由发挥。">
+<meta property="og:title" content="ClipWish · 把想象中的世界拍出来。">
+<meta property="og:description" content="用视频、图片或文字开拍，也可以用 Hit Me 让 AI 给你惊喜。">
+<meta property="og:image" content="https://dhcfe.github.io/ClipWish/media/cover.jpg?v=7">
 <meta property="og:url" content="https://dhcfe.github.io/ClipWish/">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="preload" href="media/light.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=6">
-<script src="site.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="site.js?v=7" defer></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,8 +37,8 @@
 <nav><a href="#films">作品案例</a><a href="#how">怎么用</a><a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/DHCFE/ClipWish" aria-label="在 GitHub 查看 ClipWish"><svg><use href="#git"/></svg><span>GitHub</span><svg><use href="#arrow"/></svg></a></nav>
 </header>
 <div class="wrap focus">
-<h1>喜欢的镜头，<br>换你来拍<span>。</span></h1>
-<p>把提示词和参考视频一起发给 Codex。<br>它会自动配置，帮你做出第一版。</p>
+<h1>把想象中的<br>世界拍出来<span>。</span></h1>
+<p>给 Codex 一段视频、一张图，或一句话。<br>没想法？点 <button type="button" id="hitMe" aria-label="复制 Hit Me 提示词，让 AI 自由发挥"><img src="mark.svg" width="21" height="20" alt="">Hit Me</button>，让 AI 自由发挥。</p>
 <div class="actions"><button class="cta duplicate"><svg><use href="#copy"/></svg><span>复制提示词</span></button>
 <button class="watch" data-movie="demo"><svg><use href="#play"/></svg>看演示 <span>00:24</span></button></div>
 </div>
@@ -66,7 +66,7 @@
 <section class="wrap how" id="how">
 <button class="guide" data-movie="demo" aria-label="观看 24 秒使用演示"><img src="media/walkthrough.jpg" loading="lazy" alt="光束冲出舰队的瞬间"><span class="bigplay"><svg><use href="#play"/></svg></span><time>使用演示　00:24</time></button>
 <div class="starter"><h2>把这段话发给 Codex</h2>
-<p id="prompt">请按 https://github.com/DHCFE/ClipWish/blob/main/AGENTS.md 帮我自动配置 ClipWish。照着我发的视频，先试拍最精彩的几秒，再做成完整短片。</p>
+<p id="prompt">请按 https://github.com/DHCFE/ClipWish/blob/main/AGENTS.md 自动配置 ClipWish。用我给的视频、图片或文字创作一支短片。如果我什么都没给，就用 Hit Me，你来选创意，直接开拍。</p>
 <button class="duplicate cta"><svg><use href="#copy"/></svg><span>复制提示词</span></button>
 </div>
 </section>

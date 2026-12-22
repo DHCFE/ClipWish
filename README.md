@@ -1,4 +1,4 @@
-[![ClipWish · 喜欢的镜头，换你来拍。](docs/media/banner.jpg)](https://dhcfe.github.io/ClipWish/)
+[![ClipWish · 把想象中的世界拍出来。](docs/media/banner.jpg)](https://dhcfe.github.io/ClipWish/)
 
 <p align="center">
   <a href="https://dhcfe.github.io/ClipWish/"><b>打开 ClipWish</b></a>　 · 　<a href="https://dhcfe.github.io/ClipWish/?watch=demo"><b>看 24 秒演示</b></a>　 · 　<a href="https://dhcfe.github.io/ClipWish/#films"><b>看作品</b></a>
@@ -6,11 +6,14 @@
 
 ## 把这段话发给 Codex
 
-点右上角复制，粘贴到 Codex，带上你喜欢的参考视频一起发。
+复制下面这段话，粘贴到 Codex。附上**视频**、**图片**或写下**想法**，它就会按你的内容开拍。
+
+**Hit Me**　只发下面这段提示词，不附素材或想法。AI 自己选题，拍一支短片给你。
 
 ```text
-请按 https://github.com/DHCFE/ClipWish/blob/main/AGENTS.md 帮我自动配置 ClipWish。
-照着我发的视频，先试拍最精彩的几秒，再做成完整短片。
+请按 https://github.com/DHCFE/ClipWish/blob/main/AGENTS.md 自动配置 ClipWish。
+用我给的视频、图片或文字创作一支短片。
+如果我什么都没给，就用 Hit Me，你来选创意，直接开拍。
 ```
 
 [![静音使用演示，点击看高清版](docs/media/walkthrough.gif)](https://dhcfe.github.io/ClipWish/?watch=demo)

@@ -1,4 +1,4 @@
 interface:
   display_name: "ClipWish"
-  short_description: "用一段参考视频试拍关键镜头，逐帧对照，做出自己的特效短片"
-  default_prompt: "用 $clipwish 按这段参考做我的版本，先给我看最关键的几秒，继续完成成片和可修改工程。"
+  short_description: "用视频、图片或文字开拍，或者让 Hit Me 决定这次拍什么"
+  default_prompt: "用 $clipwish 将这次的视频、图片或想法拍成短片。什么都没给就用 Hit Me，你来决定，直接开拍。"

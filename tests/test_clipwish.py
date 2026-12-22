@@ -112,11 +112,23 @@ class Project(unittest.TestCase):
 
     def test_skill_paths(self):
         source = setup.install(self.root)
+        self.assertTrue((source/'references/modes.md').is_file())
         for name in ['blender_kit','critic','audit_scene','library','check_frames']:
             self.assertTrue((source / 'scripts' / (name+'.py')).is_file())
         self.assertFalse((source/'assets/demo').exists())
         data=json.loads((setup.SOURCE.parents[1]/'plugin.json').read_text(encoding='utf-8'))
         self.assertEqual(data['name'],source.name)
+
+    def test_shared_prompt(self):
+        root = Path(__file__).resolve().parents[1]
+        readme = (root/'README.md').read_text(encoding='utf-8')
+        html = (root/'docs/index.html').read_text(encoding='utf-8')
+        blocks = readme.split('```text\n')
+        self.assertEqual(len(blocks),2)
+        prompt = blocks[1].split('\n```')[0].replace('\n','')
+        self.assertEqual(prompt,html.split('<p id="prompt">')[1].split('</p>')[0])
+        self.assertIn('https://github.com/DHCFE/ClipWish/blob/main/AGENTS.md',prompt)
+        self.assertIn('Hit Me',prompt)
 
 
 if __name__ == '__main__':

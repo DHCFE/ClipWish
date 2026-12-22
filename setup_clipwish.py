@@ -16,7 +16,9 @@ PREVIOUS = {
     'SKILL.md': {
         'b9bf9034792d7a33f77f59cc639825ef99607581464e1c6e49f1e8506b8c445f',
         '5b8dae557a16e835c6cd68b3da89d0bf6b0636c145dbb09fd75c41d21fb2aee8',
+        '256b1f80216a5745c469c21ecf2657fe3e345a85dafab5b157d11cd70631b9cd',
     },
+    'agents/openai.yaml': {'e5ec44ae443e9a5d179303ab5495f9db3bdb32a83a02055f23027e8ff0f0ab72'},
     'references/shots.md': {
         '837ec56acdb58cf382b5f1bb2cb67d5d4bff120e8faf4eb6e71220b97a0e5002',
         '6d4b65a26b0a8f412b8d61a52833228a85c72284c59e8488f27eadb4501a7022',
