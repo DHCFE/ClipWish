@@ -44,7 +44,7 @@ function movie(id){
   const index=clips.findIndex(x=>x.id===id);
   const demo=id==='demo';
   $('#movieTitle').textContent=demo?'怎么用 ClipWish':clips[index].title;
-  $('#explain').textContent=demo?'可附视频、图片或文字。只发提示词就是 Hit Me。':cards[index].querySelector('small').textContent;
+  $('#explain').textContent=demo?'只发提示词就用 Hit Me。先看方案，确认后再拍。':cards[index].querySelector('small').textContent;
   const file = demo ? 'walkthrough' : id;
   player.poster='media/'+file+'.jpg';player.src='media/'+file+'.mp4';
   viewer.showModal();bg.pause();
@@ -87,7 +87,7 @@ async function copy(event){
     b.querySelector('use').setAttribute('href',copied?'#check':'#copy');
   });
   clearTimeout(reset);label(true);reset=setTimeout(()=>label(false),3600);
-  feedback(surprise?'Hit Me 已复制。粘贴到 Codex 直接发送，不用加素材。':'已复制。到 Codex 粘贴，可附视频、图片或一句话。');
+  feedback(surprise?'Hit Me 已复制。发给 Codex 先看方案，你确认后才开拍。':'已复制。到 Codex 粘贴，可附视频、图片或一句话。');
 }
 document.querySelectorAll('.duplicate, #hitMe').forEach(b=>b.onclick=copy);
 select(0);

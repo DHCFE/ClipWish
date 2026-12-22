@@ -8,12 +8,12 @@
 
 复制下面这段话，粘贴到 Codex。附上**视频**、**图片**或写下**想法**，它就会按你的内容开拍。
 
-**Hit Me**　只发下面这段提示词，不附素材或想法。AI 自己选题，拍一支短片给你。
+**Hit Me**　只发下面这段提示词，AI 会先给你一个原创方案。喜欢就回「按这个拍」，也可以说「换一个」或「改下结尾」。你确认后才开拍。
 
 ```text
 请按 https://github.com/DHCFE/ClipWish/blob/main/AGENTS.md 自动配置 ClipWish。
-用我给的视频、图片或文字创作一支短片。
-如果我什么都没给，就用 Hit Me，你来选创意，直接开拍。
+用我给的视频、图片或文字创作短片。
+如果我什么都没给，就用 Hit Me，先给我一个原创方案，等我确认后再制作。
 ```
 
 [![静音使用演示，点击看高清版](docs/media/walkthrough.gif)](https://dhcfe.github.io/ClipWish/?watch=demo)

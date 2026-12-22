@@ -1,4 +1,4 @@
 interface:
   display_name: "ClipWish"
-  short_description: "用视频、图片或文字开拍，或者让 Hit Me 决定这次拍什么"
-  default_prompt: "用 $clipwish 将这次的视频、图片或想法拍成短片。什么都没给就用 Hit Me，你来决定，直接开拍。"
+  short_description: "用视频、图片或文字开拍，或用 Hit Me 先看方案，确认后再拍"
+  default_prompt: "用 $clipwish 将这次的视频、图片或想法拍成短片。什么都没给就用 Hit Me，先给我一个原创方案，等我确认后再制作。"

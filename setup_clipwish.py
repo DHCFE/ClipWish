@@ -14,11 +14,13 @@ SOURCE = Path(__file__).resolve().parent / 'plugins/clipwish/skills/clipwish'
 # Only replace known stock files. Leave all other project data alone.
 PREVIOUS = {
     'SKILL.md': {
+        '59d33cc7b40ca52abbc7a648f7c675778339b1898366fd5215ebd138a84014f1',
         'b9bf9034792d7a33f77f59cc639825ef99607581464e1c6e49f1e8506b8c445f',
         '5b8dae557a16e835c6cd68b3da89d0bf6b0636c145dbb09fd75c41d21fb2aee8',
         '256b1f80216a5745c469c21ecf2657fe3e345a85dafab5b157d11cd70631b9cd',
     },
-    'agents/openai.yaml': {'e5ec44ae443e9a5d179303ab5495f9db3bdb32a83a02055f23027e8ff0f0ab72'},
+    'references/modes.md': {'5cbe3861618c5199cd85e14aed05b5e57fb19e66cd23503f9c67b5f27b04f125'},
+    'agents/openai.yaml': {'4eec0315739c3225a08aa732fc2b4273e5ba86f904a37f9726b5d90b7b0bcd3f', 'e5ec44ae443e9a5d179303ab5495f9db3bdb32a83a02055f23027e8ff0f0ab72'},
     'references/shots.md': {
         '837ec56acdb58cf382b5f1bb2cb67d5d4bff120e8faf4eb6e71220b97a0e5002',
         '6d4b65a26b0a8f412b8d61a52833228a85c72284c59e8488f27eadb4501a7022',

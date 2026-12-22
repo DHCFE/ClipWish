@@ -1,21 +1,21 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "clipwish",
-  "version": "0.7.0",
-  "description": "把视频、图片或一句话拍成短片。没想法就用 Hit Me，交给 AI 自己构思、试拍和精修。",
+  "version": "0.7.1",
+  "description": "把视频、图片或一句话拍成短片。没想法就用 Hit Me，先看一个原创方案，确认后再开拍。",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "ClipWish",
         "shortDescription": "视频、图片、文字，或者 Hit Me",
-        "longDescription": "一段视频可以借鉴运镜，一张图可以搭成场景，一句话也可以直接开拍。选择 Hit Me，AI 会自己选一个原创点子，做成可播放、可修改的短片。写实镜头默认用 Blender 建模和渲染。素材保存在当前项目的「素材」文件夹，Mac 上可直接粘贴。支持试拍对照和局部精修。",
+        "longDescription": "一段视频可以借鉴运镜，一张图可以搭成场景，一句话也可以直接开拍。选择 Hit Me，AI 先给一个原创短片方案。你可以换一个、改细节，确认后才开始制作。写实镜头默认用 Blender 建模和渲染。素材保存在当前项目的「素材」文件夹，Mac 上可直接粘贴。支持试拍对照和局部精修。",
         "category": "Productivity",
         "capabilities": [
           "Read",
           "Write"
         ],
         "defaultPrompt": [
-          "Hit Me！用 ClipWish 自己选一个原创点子，直接拍成短片。",
+          "Hit Me！用 ClipWish 先给我一个有惊喜的原创短片方案，等我确认后再制作。",
           "用 ClipWish 按我给的视频、图片或想法创作短片，试拍后继续完成成片和工程。",
           "用 ClipWish 修改现在这版，保留我已确认的部分。"
         ],
