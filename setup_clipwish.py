@@ -14,6 +14,7 @@ SOURCE = Path(__file__).resolve().parent / 'plugins/clipwish/skills/clipwish'
 # Only replace known stock files. Leave all other project data alone.
 PREVIOUS = {
     'SKILL.md': {
+        '52a13b00987e811ce5cfdcf8c68d688c6c35767c9c41ff18bee7afe660f9a64a',
         '59d33cc7b40ca52abbc7a648f7c675778339b1898366fd5215ebd138a84014f1',
         'b9bf9034792d7a33f77f59cc639825ef99607581464e1c6e49f1e8506b8c445f',
         '5b8dae557a16e835c6cd68b3da89d0bf6b0636c145dbb09fd75c41d21fb2aee8',
@@ -25,7 +26,11 @@ PREVIOUS = {
         '837ec56acdb58cf382b5f1bb2cb67d5d4bff120e8faf4eb6e71220b97a0e5002',
         '6d4b65a26b0a8f412b8d61a52833228a85c72284c59e8488f27eadb4501a7022',
     },
-    'references/blender.md': {'52232770260115a73247b27999cf062bf9083eabfe32ca1376dbf9ed407b81e4'},
+    'references/blender.md': {
+        'bde33412a3859a50bbd5758c0356b945ae000835708d12f1d3649fcbb3f96edb',
+        '52232770260115a73247b27999cf062bf9083eabfe32ca1376dbf9ed407b81e4',
+    },
+    'references/cloud.md': {'0534764fe1757a291b2cd6913e562ef8ba91ea79abe1c9f20865b32c9f1edafc'},
     'references/materials.md': {'8207856aa95eae2b4a22b998152cee34dd844e805dc4fce59e3515e8fb5dd0f5'},
     'scripts/materials.py': {'c65f9ee52a95462fdd66c6185ee6614925e059f5fc1826d34c56c727b50ab1ae'},
 }
